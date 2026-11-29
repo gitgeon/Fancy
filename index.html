@@ -1078,9 +1078,12 @@
       document.getElementById("boothInput").focus();
       return null;
     }
-    if (answers.includes(null)) {
-      alert("10개 항목 모두 O 또는 X를 선택해 주세요.");
-      return null;
+
+    // X를 선택한 항목을 제외한 나머지 항목 자동 전체 O 선택 처리
+    for (let i = 0; i < QUESTION_COUNT; i++) {
+      if (answers[i] !== "X") {
+        selectOX(i, "O");
+      }
     }
 
     const qTexts = Array.from(document.querySelectorAll("#questionsContainer .question-text")).map(el =>
@@ -1121,7 +1124,7 @@
     const statusMsg = document.getElementById("statusMsg");
     statusMsg.style.color = "#0f766e";
     statusMsg.innerHTML =
-      "💾 [" + record.company + " - " + record.booth + "] 점검 결과가 저장되고 입력란이 초기화되었습니다.<br>" +
+      "💾 [" + record.company + " - " + record.booth + "] 점검 결과(미선택 항목 자동 O 처리)가 저장되고 입력란이 초기화되었습니다.<br>" +
       "<span style='font-size:12.5px; color:#334155;'>다른 업체·가판을 이어서 점검하거나 '업체별 PDF 생성 및 이메일 전송'을 눌러주세요.</span>";
   }
 
