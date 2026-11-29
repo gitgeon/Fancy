@@ -613,18 +613,18 @@
 
 <script>
   // Google Apps Script 웹 앱 URL
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwHVkj0T7WakMSDPU_Cs4LhgEkZgjMRyfANLKoOmeqCXS17lycUPRcvRnaeFTCY988e/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0JJA8BHOlscezehIHGcEFKSVxRpMkBANE-vNq3-1tNODT7Pm5Dv7giaM09edr_jE_/exec";
 
   // 점검자 성명 고정값
   const INSPECTOR_NAME = "장길종";
 
-  // 점검자 및 관리자 이메일 (모든 업체 PDF 공통 수신 - Apps Script와 동일)
+  // 점검자 및 관리자 이메일 (모든 업체 PDF 공통 수신)
   const INSPECTOR_ADMIN_EMAILS = [
-    "fancytv518@gmail.com",
-    "imostar9627@naver.com"
+    "xkwkzja@naver.com",
+    "fancytv518@gmail.com"
   ];
 
-  // 업체별 담당자 이메일 (Apps Script와 동일)
+  // 업체별 담당자 이메일
   const DEFAULT_COMPANY_MANAGER_EMAIL = "fancytv518@gmail.com";
   const COMPANY_MANAGER_EMAILS = {
     "BBQ": "fancytv518@gmail.com",
@@ -1505,6 +1505,7 @@
       for (let i = 0; i < companyEntries.length; i++) {
         const [companyName, boothList] = companyEntries[i];
         const recipients = getRecipientsForCompany(companyName);
+        const managerEmail = getManagerEmailForCompany(companyName);
 
         statusMsg.innerText =
           "업체별 PDF 생성 및 메일 발송 중 (" + (i + 1) + " / " + companyEntries.length + "): " + companyName + "...";
@@ -1524,6 +1525,9 @@
           booth: boothNames.join(", "),
           boothCount: boothList.length,
           date: dateStr,
+          adminRecipients: INSPECTOR_ADMIN_EMAILS,
+          managerEmail: managerEmail,
+          recipients: recipients,
           fileName: fileName,
           mimeType: "application/pdf",
           pdfBase64: pdfBase64
